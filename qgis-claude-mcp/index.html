@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QGIS × Claude Desktop：QGIS MCP 雙平台實作教材</title>
+<meta name="description" content="用 QGIS MCP 讓 Claude Desktop 直接操作 QGIS：安裝、設定、連線、排錯與研究品質檢核。東海大學 原友蘭 製作。">
+<style>
+:root{--blue-bg:#E3F1FB;--blue:#3B82B8;--navy:#1F4E79;--yel-bg:#FFF6CC;--yel:#E8C547;--gold:#8A6A00;--grn-bg:#E2F3E4;--grn:#3E8E52;--grn-d:#2D6B3C;--ink:#263238;--mute:#607080;--code:#F3F8FC}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);line-height:1.75;background:#fff}
+header{background:var(--blue-bg);padding:48px 20px 36px;border-bottom:4px solid var(--blue)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header .tag{display:inline-block;background:var(--blue);color:#fff;border-radius:20px;padding:2px 14px;font-size:.85rem}
+h1{color:var(--navy);font-size:2.1rem;margin:12px 0 6px;line-height:1.3}
+header p{color:var(--mute);margin:0}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #dde7ef;z-index:5}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;padding:10px 20px;white-space:nowrap}
+nav a{color:var(--navy);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--blue)}
+section{padding:36px 0 8px}
+h2{color:var(--navy);border-left:6px solid var(--blue);padding-left:12px;font-size:1.45rem}
+h3{color:var(--navy);margin-bottom:4px}
+video{width:100%;border:3px solid var(--blue);border-radius:10px;background:var(--blue-bg)}
+.dl{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600}
+.btn.p{background:var(--blue);color:#fff}.btn.s{background:var(--yel-bg);color:var(--gold);border:1px solid var(--yel)}
+.card{border-radius:10px;padding:14px 18px;margin:12px 0}
+.ok{background:var(--grn-bg);border-left:5px solid var(--grn)}
+.ok b{color:var(--grn-d)}
+.warn{background:var(--yel-bg);border-left:5px solid var(--yel)}
+.warn b{color:var(--gold)}
+.info{background:var(--blue-bg);border-left:5px solid var(--blue)}
+ol.steps{counter-reset:s;list-style:none;padding:0}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 18px 52px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--grn);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+figure{margin:12px 0 20px}figure img{max-width:100%;border:2px solid var(--blue);border-radius:6px}
+figcaption{color:var(--mute);font-size:.9rem;font-style:italic}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+pre{background:var(--code);border:1px solid #cfe0ee;border-radius:8px;padding:14px;overflow-x:auto;font-family:Consolas,Menlo,monospace;font-size:.88rem;line-height:1.5;position:relative}
+.copy{position:absolute;top:8px;right:8px;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:6px;font-size:.8rem;padding:2px 10px;cursor:pointer}
+code{font-family:Consolas,Menlo,monospace;background:var(--code);padding:1px 5px;border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th{background:var(--grn);color:#fff;text-align:left;padding:8px}
+td{padding:8px;border-bottom:1px solid #dce8de;vertical-align:top}
+tr:nth-child(even) td{background:var(--grn-bg)}
+footer{margin-top:40px;background:var(--blue-bg);padding:24px 20px;color:var(--mute);font-size:.9rem}
+footer b{color:var(--navy)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="../" style="color:var(--blue);text-decoration:none;font-size:.9rem">← LaViSa Lab 首頁</a><br>
+<span class="tag">AI-assisted GIS 教學模組</span>
+<h1>QGIS × Claude Desktop<br>QGIS MCP 雙平台實作教材</h1>
+<p>讓 Claude 直接讀取與操作 QGIS 專案：安裝、設定、連線、排錯，以及 AI 分析的研究品質檢核。適用 Windows 與 macOS。</p>
+</div></header>
+
+<nav><div class="wrap">
+<a href="#video">影片</a><a href="#download">講義下載</a><a href="#steps">快速步驟</a><a href="#config">設定檔</a><a href="#test">連線測試</a><a href="#trouble">常見錯誤</a><a href="#safety">安全與研究品質</a><a href="#refs">參考資料</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="video">
+<h2>影片：在 QGIS 啟動 MCP 伺服器（46 秒）</h2>
+<video controls preload="metadata" poster="assets/poster.png">
+  <source src="assets/qgis-mcp-start.mp4" type="video/mp4">
+  你的瀏覽器不支援影片播放，請 <a href="assets/qgis-mcp-start.mp4">下載影片</a>。
+</video>
+<p style="color:var(--mute);font-size:.9rem">畫面為 macOS 上的 QGIS 3.44.10 實機截圖。</p>
+</section>
+
+<section id="download">
+<h2>講義下載</h2>
+<p>完整講義共 37 頁，從 MCP 的概念、雙平台安裝設定，到東海大學校園實作、Prompt 寫法、研究品質驗證與作業評量。每個安裝步驟都附「預期結果」，做完先對照再往下一步。</p>
+<div class="dl">
+<a class="btn p" href="assets/handout.pdf">下載 PDF 講義</a>
+<a class="btn s" href="assets/handout.pptx">下載 PowerPoint 原始檔</a>
+</div>
+</section>
+
+<section id="steps">
+<h2>快速步驟</h2>
+<div class="card info">本教材使用 QGIS 外掛庫中由 <b>nkarasiak</b> 維護的 QGIS MCP。同名外掛有好幾套，設定方式不同，請勿混用。</div>
+<ol class="steps">
+<li><h3>準備環境</h3>安裝 QGIS 3.28 以上（建議 3.34 LTR 或更新版）、Claude Desktop，以及 Python 套件管理工具 <code>uv</code>，再用 <code>uv python install 3.12</code> 安裝 Python 3.12。</li>
+<li><h3>確認 QGIS 版本</h3>Windows：Help → About；macOS：QGIS → About QGIS。
+<figure><img src="assets/01_about.jpg" alt="About QGIS 視窗，顯示版本 3.44.10 與 Python 3.12"><figcaption>About QGIS：版本 3.44.10、Python 3.12.11</figcaption></figure></li>
+<li><h3>安裝 QGIS MCP 外掛</h3>Plugins → Manage and Install Plugins，在 All 分頁搜尋 <code>QGIS MCP</code>，確認作者為 nkarasiak 後安裝，並在 Installed 分頁確認已勾選。
+<figure><img src="assets/02_plugins.jpg" alt="外掛管理員搜尋 QGIS MCP"><figcaption>外掛管理員搜尋 QGIS MCP</figcaption></figure></li>
+<li><h3>設定 Claude Desktop</h3>先<b>完全關閉</b> Claude Desktop，再從 Settings → Developer → Edit Config 打開 <code>claude_desktop_config.json</code>，加入下方的設定。</li>
+<li><h3>在 QGIS 啟動伺服器</h3>按工具列的 QGIS MCP 按鈕，或 Plugins → QGIS MCP → <b>Run MCP</b>。Run MCP 是開關，按第二次會停止。
+<figure><img src="assets/04_configurator.jpg" alt="MCP Setup Configurator 顯示 Server running on port 9876" style="max-width:420px"><figcaption>Plugins → QGIS MCP → MCP Setup Configurator：綠字 Server: running on port 9876 代表成功</figcaption></figure></li>
+<li><h3>開啟 Claude Desktop，開新對話測試</h3>Settings → Developer 中 qgis 應顯示 running，再用下方「連線測試」的指令確認。</li>
+</ol>
+<div class="card warn"><b>⚠ 每次上課都要做：</b>QGIS 重開後要再按一次 Run MCP；也可以在 MCP Setup Configurator 勾選「Start MCP server automatically when QGIS opens」。</div>
+</section>
+
+<section id="config">
+<h2>Claude Desktop 設定檔</h2>
+<div>
+<div>
+<h3>macOS（方案 A：uvx）</h3>
+<pre><button class="copy">複製</button>{
+  "mcpServers": {
+    "qgis": {
+      "command": "/opt/homebrew/bin/uvx",
+      "args": [
+        "--from",
+        "https://github.com/nkarasiak/qgis-mcp/archive/refs/heads/main.zip",
+        "qgis-mcp-server"
+      ]
+    }
+  }
+}</pre>
+<p><code>command</code> 要填終端機執行 <code>which uvx</code> 得到的完整路徑；上面的路徑只是範例。</p>
+</div>
+<div>
+<h3>Windows（方案 B：已安裝的執行檔）</h3>
+<pre><button class="copy">複製</button>{
+  "mcpServers": {
+    "qgis": {
+      "command": "C:/Users/你的帳號/.local/bin/qgis-mcp-server.exe",
+      "args": []
+    }
+  }
+}</pre>
+<p>先執行 <code>uv tool install --force --python 3.12 --from https://github.com/nkarasiak/qgis-mcp/archive/refs/heads/main.zip qgis-mcp-server</code>。路徑建議用正斜線，且不要含中文。</p>
+</div>
+</div>
+<div class="card warn"><b>⚠ 設定檔已經有內容時：</b>把 <code>"qgis": {…}</code> 合併進原本的 <code>"mcpServers"</code> 大括號裡，前一個伺服器的 <code>}</code> 後面加逗號；全檔只能有一個 <code>"mcpServers"</code>。</div>
+<div class="card warn"><b>⚠ 修改前先完全關閉 Claude：</b>Claude 還開著時修改，關閉時可能把舊設定寫回去，加好的設定會「消失」且沒有任何提示。</div>
+</section>
+
+<section id="test">
+<h2>連線測試：第一次 Prompt 只讀不改</h2>
+<pre><button class="copy">複製</button>請呼叫 QGIS MCP 的 ping 確認連線，然後讀取目前專案資訊，列出每個圖層的名稱、類型、筆數、CRS 與資料來源。不要修改任何資料。</pre>
+<div class="card ok"><b>✓ 預期結果：</b>對話中看得到工具呼叫的紀錄（ping、get_layers 等），而且圖層名稱、數量和 QGIS 圖層面板一致。</div>
+<div class="card warn"><b>⚠ 怎麼判斷真的連上了：</b>只有文字回答、看不到工具呼叫紀錄，代表 Claude 沒有真的連到 QGIS，可能是在「猜」。</div>
+</section>
+
+<section id="trouble">
+<h2>常見錯誤對照表</h2>
+<table>
+<tr><th>你看到的狀況</th><th>常見原因</th><th>怎麼處理</th></tr>
+<tr><td>終端機顯示找不到 uv</td><td>安裝後沒有重開視窗</td><td>關掉終端機或 PowerShell，重開一個</td></tr>
+<tr><td>Windows：找不到 %APPDATA%\Claude</td><td>Claude 是 Store 版，位置不同</td><td>改用 Settings → Developer → Edit Config</td></tr>
+<tr><td>加好的 mcpServers 不見了</td><td>修改時 Claude 還開著</td><td>完全關閉 Claude 後重改</td></tr>
+<tr><td>Developer 顯示 failed</td><td>JSON 格式錯、路徑錯</td><td>檢查逗號與括號；確認 command 路徑存在</td></tr>
+<tr><td>Server disconnected</td><td>用到舊版 Python</td><td>改用方案 B：uv tool install --python 3.12</td></tr>
+<tr><td>Connection refused</td><td>QGIS 沒開或沒按 Run MCP</td><td>開 QGIS，按 Run MCP，確認 9876</td></tr>
+<tr><td>工具能呼叫，但回傳 connection closed</td><td>QGIS 版本太舊</td><td>升級到 3.28 以上</td></tr>
+<tr><td>讀大型圖層時逾時</td><td>檔案太大、QGIS 忙碌</td><td>先在 QGIS 手動加入圖層，再請 Claude 讀取</td></tr>
+<tr><td>Configurator 顯示外掛與伺服器版本不同</td><td>uvx 快取了不同版本</td><td>執行 <code>uv cache clean qgis-mcp</code>，再重開 Claude</td></tr>
+</table>
+</section>
+
+<section id="safety">
+<h2>安全操作與研究品質</h2>
+<p>第三方 MCP 可以在 QGIS 中執行任意 Python 程式碼，權限很大。請用教學資料的副本操作，不要提供個資、密碼或敏感位置；Claude 要求執行 <code>execute_code</code> 時，先看清楚程式碼再允許。研究方法的基本要求不會因為用了 AI 而消失：分析前先檢查資料品質與每個圖層的 CRS，分析後任選一筆結果用 QGIS 處理工具手動重做比對，並保留完整的 Prompt、工具呼叫與修改歷程，讓別人能重現你的分析。</p>
+</section>
+
+<section id="refs">
+<h2>參考資料</h2>
+<ul>
+<li>QGIS 下載：<a href="https://qgis.org/download/">https://qgis.org/download/</a></li>
+<li>Claude Desktop：<a href="https://claude.ai/download">https://claude.ai/download</a></li>
+<li>uv 安裝說明：<a href="https://docs.astral.sh/uv/getting-started/installation/">https://docs.astral.sh/uv/getting-started/installation/</a></li>
+<li>QGIS MCP（nkarasiak）：<a href="https://github.com/nkarasiak/qgis-mcp">https://github.com/nkarasiak/qgis-mcp</a></li>
+<li>QGIS 外掛庫頁面：<a href="https://plugins.qgis.org/plugins/qgis_mcp_plugin/">https://plugins.qgis.org/plugins/qgis_mcp_plugin/</a></li>
+</ul>
+<p style="color:var(--mute);font-size:.9rem">查閱日期：2026-12-06。外掛與 Claude Desktop 的畫面可能隨版本改變。</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+<b>東海大學　原友蘭　製作</b>｜LaViSa Lab<br>
+本教材採 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant">CC BY-NC-ND 4.0（姓名標示－非商業性－禁止改作）</a> 授權。QGIS 為 QGIS.org 的商標；Claude 為 Anthropic 的產品。
+</div></footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+  const t=b.parentElement.innerText.replace(/^複製\n?/,'').replace(/^已複製\n?/,'');
+  navigator.clipboard.writeText(t).then(()=>{b.textContent='已複製';setTimeout(()=>b.textContent='複製',1500)}).catch(()=>{});
+}));
+</script>
+</body>
+</html>

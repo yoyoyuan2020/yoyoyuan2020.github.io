@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recreation Landscape Digital Twin for Taiwan｜LaViSa Lab</title>
+<meta name="description" content="遊憩景觀數位孿生：整合電信信令、VGI 與 GIS，建構動態遊憩機會序列（ROS），支援氣候調適與永續觀光治理。東海大學 LaViSa Lab。">
+<style>
+:root{--blue-bg:#E3F1FB;--blue:#3B82B8;--navy:#1F4E79;--yel-bg:#FFF6CC;--yel:#E8C547;--gold:#8A6A00;--grn-bg:#E2F3E4;--grn:#3E8E52;--grn-d:#2D6B3C;--ink:#263238;--mute:#607080}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);line-height:1.8;background:#fff}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{background:linear-gradient(135deg,var(--blue-bg) 0%,var(--blue-bg) 55%,var(--grn-bg) 100%);padding:64px 0 52px;border-bottom:4px solid var(--blue)}
+.lab{color:var(--blue);font-weight:700;letter-spacing:.08em;font-size:.95rem}
+h1{color:var(--navy);font-size:2.6rem;line-height:1.2;margin:10px 0 6px}
+.zh{color:var(--navy);font-size:1.5rem;font-weight:700;margin:0 0 16px}
+.lead{max-width:760px;font-size:1.08rem;margin:0}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #dde7ef;z-index:5}
+nav .wrap{display:flex;gap:22px;overflow-x:auto;padding:10px 22px;white-space:nowrap}
+nav a{color:var(--navy);text-decoration:none}
+nav a:hover{color:var(--blue)}
+section{padding:44px 0 10px}
+h2{color:var(--navy);border-left:6px solid var(--blue);padding-left:12px;font-size:1.55rem;margin-top:0}
+h2 small{display:block;color:var(--mute);font-size:.85rem;font-weight:400;letter-spacing:.04em}
+.prose p{max-width:860px}
+.axes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:18px}
+.axis{border-radius:12px;padding:20px 22px}
+.axis h3{margin:0 0 4px;font-size:1.15rem}
+.axis .en{font-size:.82rem;color:var(--mute);margin-bottom:8px}
+.a1{background:var(--blue-bg)}.a1 h3{color:var(--navy)}
+.a2{background:var(--yel-bg)}.a2 h3{color:var(--gold)}
+.a3{background:var(--grn-bg)}.a3 h3{color:var(--grn-d)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 6px;font-weight:700}
+.flow span{background:#fff;border:2px solid var(--blue);color:var(--navy);border-radius:24px;padding:4px 16px}
+.flow i{color:var(--blue);font-style:normal}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+a.card{display:block;text-decoration:none;color:var(--ink);border:1px solid #d5e4ef;border-radius:12px;padding:18px 20px;transition:.15s;background:#fff}
+a.card:hover{border-color:var(--blue);box-shadow:0 4px 14px rgba(59,130,184,.15);transform:translateY(-2px)}
+.card .kind{display:inline-block;font-size:.78rem;border-radius:12px;padding:1px 10px;margin-bottom:6px}
+.k-t{background:var(--blue-bg);color:var(--navy)}.k-r{background:var(--yel-bg);color:var(--gold)}.k-s{background:var(--grn-bg);color:var(--grn-d)}
+.card h3{margin:2px 0 4px;color:var(--navy);font-size:1.1rem}
+.card p{margin:0;font-size:.95rem;color:var(--mute)}
+.card .go{display:block;margin-top:10px;color:var(--blue);font-weight:600;font-size:.9rem}
+footer{margin-top:48px;background:var(--blue-bg);padding:26px 0;color:var(--mute);font-size:.9rem}
+footer b{color:var(--navy)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="lab">LaViSa Lab ｜ 東海大學 景觀資源調查與空間分析研究室</div>
+<h1>Recreation Landscape<br>Digital Twin for Taiwan</h1>
+<p class="zh">遊憩景觀數位孿生</p>
+<p class="lead">整合電信信令、志願性地理資訊（VGI）與 GIS，建構隨時間變動的遊憩機會序列（ROS），理解人在自然與文化景觀中的移動與體驗，支援氣候調適與永續觀光治理。</p>
+</div></header>
+
+<nav><div class="wrap">
+<a href="#vision">研究願景</a><a href="#axes">研究範疇</a><a href="#works">教材與成果</a><a href="#about">關於研究室</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="vision" class="prose">
+<h2>研究願景<small>Vision</small></h2>
+<p>傳統的遊憩機會序列（Recreation Opportunity Spectrum, ROS）以相對靜態的環境條件劃分遊憩機會，卻難以反映遊客在一天之中、一年之中實際如何使用景觀。本研究室的長期目標，是為臺灣建立一個能隨時間更新的遊憩景觀數位孿生：以電信信令與社群媒體等時空大數據描繪遊客實際出現的時間與地點，以 ROS 作為分析架構，並以時間地理學與距離衰減作為解釋人與景觀互動的理論基礎。</p>
+<p>這個數位孿生不只是一張即時地圖，而是一個可以檢驗、可以重現的分析框架。它讓管理單位能看見遊憩壓力在何時、何處集中，讓規劃者能預先評估氣候變遷下的遊憩風險，也讓地方的景觀故事得以和空間資料相互對話。</p>
+<div class="flow"><span>時空大數據</span><i>→</i><span>動態 ROS</span><i>→</i><span>風險與衝擊評估</span><i>→</i><span>調適與治理</span></div>
+</section>
+
+<section id="axes">
+<h2>未來研究範疇<small>Research Directions</small></h2>
+<div class="axes">
+<div class="axis a1">
+<h3>動態遊憩機會序列</h3>
+<div class="en">Dynamic Recreation Opportunity Spectrum</div>
+以時間地理學與距離衰減理論，將 ROS 從靜態分區延伸為隨時段、季節變動的遊憩機會，建構臺灣本島尺度的遊憩景觀數位孿生。
+</div>
+<div class="axis a2">
+<h3>時空大數據與遊客行為</h3>
+<div class="en">Spatiotemporal Big Data &amp; Visitor Behavior</div>
+結合電信信令人口資料與 Flickr、eBird 等志願性地理資訊，辨識遊客的日夜分布、熱點變化與移動模式，並透過 AI 輔助 GIS 提升分析的效率與可重現性。
+</div>
+<div class="axis a3">
+<h3>氣候風險與永續觀光治理</h3>
+<div class="en">Climate Risk &amp; Sustainable Tourism Governance</div>
+疊合遊憩暴露、文化生態系統服務與未來氣候情境，找出觀光發展與氣候風險重疊的熱點與調適缺口，支援國土計畫、國家公園與地方觀光政策。
+</div>
+</div>
+</section>
+
+<section id="works">
+<h2>教材與成果<small>Teaching &amp; Outputs</small></h2>
+<div class="cards">
+<a class="card" href="/Landscape-Story/">
+<span class="kind k-s">學生成果</span>
+<h3>景觀故事群島</h3>
+<p>《景觀故事》課程學生以 ArcGIS StoryMap 完成的景觀故事，整理成可轉動、點選的立體群島。</p>
+<span class="go">前往群島 →</span>
+</a>
+<a class="card" href="qgis-claude-mcp/">
+<span class="kind k-t">教學模組</span>
+<h3>QGIS × Claude：AI 輔助 GIS</h3>
+<p>以 QGIS MCP 讓 Claude Desktop 直接操作 QGIS 的雙平台實作教材，含影片、講義與排錯表。</p>
+<span class="go">前往教材 →</span>
+</a>
+<a class="card" href="/Cultural-Ecosystem-Service/footprints-talk/">
+<span class="kind k-r">演講</span>
+<h3>足跡之後：山徑上的遊憩衝擊與共同守護</h3>
+<p>從遊憩衝擊到共同守護，談山徑管理與遊客的角色。</p>
+<span class="go">前往演講 →</span>
+</a>
+<a class="card" href="/Cultural-Ecosystem-Service/thu-ppgis/">
+<span class="kind k-r">研究工具</span>
+<h3>東海校園 CES 地圖問卷</h3>
+<p>以參與式地理資訊系統（PPGIS）調查校園的文化生態系統服務價值。</p>
+<span class="go">前往問卷 →</span>
+</a>
+<a class="card" href="/Cultural-Ecosystem-Service/ndhu-ppgis/">
+<span class="kind k-r">研究工具</span>
+<h3>東華校園 CES 地圖問卷</h3>
+<p>以相同的 PPGIS 方法調查東華大學校園，進行跨校園比較。</p>
+<span class="go">前往問卷 →</span>
+</a>
+</div>
+</section>
+
+<section id="about" class="prose">
+<h2>關於研究室<small>About LaViSa Lab</small></h2>
+<p>LaViSa Lab（景觀資源調查與空間分析研究室）位於東海大學，研究聚焦於遊憩與觀光管理、景觀評估、志願性地理資訊與空間分析，長期關注國家公園遊憩管理、公民科學資料應用與永續觀光治理，並將研究成果轉化為課程教材，與學生、管理單位及地方社群共同實踐。</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+<b>東海大學　原友蘭　製作</b>｜LaViSa Lab<br>
+本網站內容採 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant">CC BY-NC-ND 4.0</a>（姓名標示－非商業性－禁止改作）授權。
+</div></footer>
+</body>
+</html>
