@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 推估景點人潮</title>
+<meta name="claude:search" content="給學生看的景點人潮推估教學網頁，附一段約 36 秒的互動動畫，用真實月人次示範模型如何讀入歷史、切段、推估，再和實際值對答案。可播放、暫停、逐步切換並更換示範據點。深綠山稜線視覺，另有誤差長條圖、AI 與人的分工、思考題和動手練習。">
+<meta name="description" content="AI 讀完 13 年的景點人次，推估未來 48 個月。看 40 秒動畫，學它怎麼算、怎麼對答案，再自己動手試一次。">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:url" content="https://yoyoyuan2020.github.io/ai-forecast/">
+<meta property="og:title" content="假期有多少人上山？看 AI 怎麼算"><meta property="og:description" content="AI 讀完 13 年的景點人次，推估未來 48 個月。看 40 秒動畫，學它怎麼算、怎麼對答案，再自己動手試一次。">
+<meta property="og:image" content="https://yoyoyuan2020.github.io/ai-forecast/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="東眼山國家森林遊樂區月人次、AI 推估與實際值的比較圖">
+<meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://yoyoyuan2020.github.io/ai-forecast/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1f1c);--ink:light-dark(#12302b,#e9f4f0);--mute:light-dark(#4a635d,#a9c2bb);--pine:#0f3d36;--mist:light-dark(#e2f0eb,#14332e);--sign:light-dark(#c2470b,#ff9a5c);--rule:light-dark(#bcd3cb,#2c4d46)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5.2vw,52px);line-height:1.18;font-weight:900;text-wrap:balance}h2{font-size:clamp(26px,3.4vw,38px);line-height:1.25;font-weight:900;text-wrap:balance}h3{font-size:20px;line-height:1.4}
+a{color:inherit}small{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:var(--pine);color:#fff;padding-bottom:clamp(20px,3vw,36px)}.hero p.lead{max-width:40em;margin:14px 0 24px;color:#cfe5dd}
+#film{background:#0a2d28;border-radius:14px;overflow:hidden}
+#cap{padding:20px clamp(16px,3vw,32px) 0;display:grid;gap:4px;min-height:112px}#cap b{font-size:clamp(20px,2.6vw,28px);line-height:1.3}#cap span{color:#cfe5dd}
+#ch{display:block;width:100%;height:clamp(250px,36vw,400px)}
+#fx{margin:0 clamp(16px,3vw,32px) 18px;padding:12px 16px;background:#123f38;border-radius:8px;min-height:54px;font-variant-numeric:tabular-nums;line-height:1.55}#fx b{color:#ffb27f}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+button,select{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid #6f9b8f;background:#0f3d36;color:#fff;padding:0 16px;cursor:pointer;max-width:100%}button.go{background:#ff8a47;border-color:#ff8a47;color:#1d1208;font-weight:700}button:focus-visible,select:focus-visible{outline:3px solid #ffd0b0;outline-offset:2px}
+#st{display:flex;gap:6px;flex:1 1 280px}#st button{flex:1;padding:0;min-width:36px;background:transparent;font-weight:700}#st button[aria-current=step]{background:#fff;color:#0f3d36}
+.note{margin-top:12px;color:#b6d2c9;font-size:14px}
+body.film{background:#0a2d28;overflow:hidden}body.film .hero{padding:0}body.film .in{max-width:none}body.film .hero h1,body.film .lead,body.film .ctl,body.film .note,body.film .rest{display:none}body.film #film{border-radius:0;height:100vh;display:grid;grid-template-rows:auto 1fr auto auto}body.film #cap{padding:34px 56px 0;min-height:140px}body.film #cap b{font-size:36px}body.film #cap span{font-size:21px}body.film #ch{height:100%}body.film #fx{margin:0 56px 14px;font-size:21px}body.film #sig{display:block}#sig{display:none;padding:0 56px 18px;font-size:14px;color:#b6d2c9}
+</style>
+<section class="band hero"><div class="in">
+<h1>假期有多少人上山？看 AI 怎麼算</h1>
+<p class="lead">AI 讀完 13 年的景點月人次，一次推估未來 48 個月。它準嗎？按下播放，跟著它算一遍，再用 2025 年的實際人次對答案。</p>
+<div id="film"><div id="cap" aria-live="off"><b></b><span></span></div><svg id="ch" role="img" aria-label="示範據點月人次、AI 推估與實際值的動畫圖表"></svg><div id="fx"></div><div id="sig">東海大學 原友蘭 (Yulan Yuan @ Tunghai University) 製作　資料：交通部觀光署；推估：Google TimesFM 3　切段與關聯線為示意</div></div>
+<div class="ctl"><button class="go" id="play">播放</button><div id="st" role="group" aria-label="切換步驟"></div><select id="site" aria-label="選擇示範據點"></select></div>
+<p class="note">人次與推估值都是真實資料。切段與關聯線是示意，用來說明模型的讀法，不是模型內部的實際權重。</p>
+</div></section>
+
+<div class="rest">
+<style>.duo{display:grid;gap:0;margin-top:28px}.duo>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,56px);padding:22px 0;border-top:2px solid var(--rule)}.duo p{color:var(--mute)}.duo .hd{border:0;padding:0 0 8px;font-weight:700;color:var(--sign)}@media(max-width:620px){.duo>div{grid-template-columns:1fr;gap:12px}.duo .hd{display:none}.duo h3::before{content:attr(data-w);display:block;font-size:14px;color:var(--sign)}}</style>
+<section class="band"><div class="in"><h2>AI 負責快，人負責對</h2>
+<p style="margin-top:10px;max-width:44em">這次用了兩種 AI：TimesFM 3 負責推估人次，AI 助理 Claude 協助整理資料、比較方法和檢查異常。</p>
+<div class="duo"><div class="hd"><span>AI 做的事</span><span>人做的決定</span></div>
+<div><div><h3 data-w="AI 做的事">一次推估 48 個月</h3><p>不必為每個景點各建一套模型，直接讀歷史人次就能推估。</p></div><div><h3 data-w="人做的決定">用實際人次檢驗</h3><p>推估不能只看圖漂不漂亮，要拿推估時沒有輸入的 2025 年數字來比。</p></div></div>
+<div><div><h3 data-w="AI 做的事">找出不合理的數字</h3><p>林家花園 2024 年 10 月有 1.7 萬人次，11 月變成 260.7 萬，12 月 524.4 萬。</p></div><div><h3 data-w="人做的決定">查證後才使用</h3><p>這疑似來源資料異常。查證之前，相關推估一律不引用。</p></div></div>
+<div><div><h3 data-w="AI 做的事">拆解成長從哪裡來</h3><p>2026 年 1–10 月列報人次增加 56%，其中 78% 來自沒有 2025 年數值的 52 個據點。</p></div><div><h3 data-w="人做的決定">判斷能不能說「遊客變多」</h3><p>同一年有 227 處據點調整統計方法，所以不能直接解讀為觀光成長。</p></div></div>
+</div></div></section>
+
+<style>.sc{background:var(--mist)}.bars{display:grid;gap:14px;margin:26px 0 18px}.bars div{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4em;gap:12px;align-items:center}.bars i{display:block;height:30px;background:light-dark(#8fb3a8,#4c776b);border-radius:0 6px 6px 0}.bars .me i{background:var(--sign)}.bars .me{font-weight:900}.bars b{font-variant-numeric:tabular-nums}@media(max-width:480px){.bars div{grid-template-columns:7em minmax(0,1fr) 3.4em;font-size:15px}}</style>
+<section class="band sc"><div class="in"><h2>對完答案，AI 模型的誤差最低</h2>
+<div class="bars" id="bars"></div>
+<p>數字是 2025 年 1–10 月的整體誤差（WAPE），越低越好，共 240 個據點。24.6% 的意思是：實際每 100 人次，推估大約差 25 人次。AI 與「四種方法平均」的差距還不能確定，2026 年和「照抄去年」則幾乎打平。所以請記得：<b>AI 可以當第一份草稿，但一定要對答案。</b></p></div></section>
+
+<style>.qa{margin-top:22px}.qa details{border-top:2px solid var(--rule);padding:6px 0}.qa summary{cursor:pointer;font-weight:700;font-size:20px;line-height:1.45;padding:14px 0}.qa summary:focus-visible{outline:3px solid var(--sign)}.qa p{color:var(--mute);max-width:44em;padding-bottom:16px}</style>
+<section class="band"><div class="in"><h2>換你想一想</h2>
+<div class="qa"><details open><summary>為什麼 AI 一定要和「照抄去年」比？</summary><p>如果連最簡單的方法都贏不了，複雜的模型就沒有價值。在動畫裡選阿里山看看：AI 誤差 20.0%，照抄去年 19.4%，這次是照抄去年比較準。</p></details>
+<details><summary>塔塔加的 AI 誤差高達 38.4%，圖上看得出為什麼嗎？</summary><p>AI 推估每個月都在 5 萬人次上下，但 2025 年 7、8 月實際只有約 2.2 萬。模型只看過去的數字，不知道當時發生了什麼事，原因要靠人去查。</p></details>
+<details><summary>哪些事情是 AI 不會知道的？</summary><p>颱風、封山、連假調整、新景點開幕，還有計數器換了、統計方式改了。你還想得到其他的嗎？</p></details></div></div></section>
+
+<style>.ask{background:var(--pine);color:#fff}.ask ol{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:a}.ask li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;counter-increment:a}.ask li::before{content:counter(a);width:44px;height:44px;border-radius:50%;background:#ff8a47;color:#1d1208;font-weight:900;font-size:20px;display:grid;place-items:center}.ask p{color:#cfe5dd}.ask code{background:#0a2d28;border-radius:6px;padding:2px 8px;overflow-wrap:anywhere}.ask small{color:#b6d2c9;display:block;margin-top:34px;line-height:1.7}</style>
+<section class="band ask"><div class="in"><h2>自己動手做一次</h2>
+<ol><li><div><h3>選一個你去過的景點</h3><p>到<a href="https://yoyoyuan2020.github.io/tourism/">完整資料頁</a>搜尋景點，抄下 2021 到 2024 年每個月的人次。</p></div></li><li><div><h3>先用「照抄去年」猜</h3><p>把 2023 年當成 2024 年的推估，在 Excel 算誤差：<br><code>=SUMPRODUCT(ABS(實際範圍-推估範圍))/SUM(實際範圍)</code></p></div></li><li><div><h3>再請 AI 猜，然後對答案</h3><p>只給 AI 2021 到 2023 年的數字，請它推估 2024 年。算出誤差，看誰比較準，並寫下它錯在哪個月。</p></div></li></ol>
+<small>東海大學 原友蘭 (Yulan Yuan @ Tunghai University) 製作<br>資料來源：交通部觀光署<a href="https://data.gov.tw/dataset/8116">開放資料 8116</a> 與 115 年 1–10 月單月表。2025 年數值取自「上年同月」欄，缺 11、12 月。<br>推估模型：Google Research <a href="https://research.google/blog/timesfm-3-a-zero-shot-foundation-model-for-multivariate-forecasting/">TimesFM 3</a>（Jain & Sen, 2026）。模型於 2026 年 8 月發表，無法排除訓練資料已含 2025 年公開數字。整體誤差已排除資料異常的林家花園。<br>完整逐月資料：<a href="https://yoyoyuan2020.github.io/tourism/">臺灣主要觀光遊憩據點到訪人次與 AI 推估</a></small></div></section>
+</div>
+<script>
+{
+const D=[{"n":"東眼山國家森林遊樂區","c":"桃園市","h":[6728,9615,8662,12007,14051,10841,27552,0,2778,17902,10942,7839,3784,13206,8253,6393,9382,19469,16370,14867,10353,13061,14874,7042,8538,14500,8324,12454,10495,15370,21327,22871,18137,18371,17021,6567,15075,15120,9374,15305,14136,21451,21652,9690,14593,17683,21598,11173,9611,16811,7994,16174,15659,18278,26699,19954,11522,15203,15492,15133,14470,10825,8232,16148,16531,10513,24588,30206,17584,18160,9306,9557,8279,12301,13636,16726,19343,15530,24895,18276,11785,14341,10542,10237,6066,12916,11244,11681,10975,21735,27393,19232,16085,24788,15625,10533,8256,19311,15676,14980,22123,30766,44020,37241,28278,38814,28406,15231,17806,19645,17552,25115,11417,0,9929,20696,27988,22122,15561,16471,10983,8780,13569,15469,10305,21105,41962,35536,19511,15413,17381,7627,12258,12329,13471,19394,14479,19995,32565,17547,19605,15866,15707,11570,10107,13988,10039,7428,11391,20164,25471,24880,18056,15065,8408,10674],"f":[11022,13037,11452,13728,13747,17547,24865,21017,16659,17354,14448,10780,11085,13051,11851,14018,14122,18393,27304,22463,16859,17337,14706,11351,11777,13485,11872,14008,14094,18840,27572,22910,17360,17563,14369,10864,11388,14000,12475,14978,14504,18844,26719,22920,17630,18127,14733,11359],"a":[10005,7825,11742,11709,16332,20331,15498,27430,23003,22492]},{"n":"太平山國家森林遊樂區","c":"宜蘭縣","h":[39515,24271,17216,21978,16111,16326,49449,0,11106,21396,19372,22183,14890,31224,15118,15557,13641,25534,29568,29616,14342,19304,24604,23362,18257,33878,17264,17156,15846,24256,35868,36585,21717,32642,31159,23188,30901,41427,16798,23897,19434,27953,38122,18412,22673,25196,32140,24884,30713,9038,12893,20635,20176,26444,39171,35246,13365,24195,33605,32255,35135,36209,16737,28266,23112,18449,41588,47558,23913,26541,29843,30978,26401,44771,23459,35012,33296,33695,51986,49047,38252,54011,50309,55175,31038,46912,36808,35019,33153,46025,62901,44072,39403,57711,54864,37881,35925,40955,20117,21455,27116,43761,70687,91646,50013,78612,73648,54960,71200,59841,41128,44353,18393,718,1766,16937,20815,27072,12265,10528,45653,46134,36794,31395,24614,25178,70750,79987,41026,28181,40589,45424,54783,44278,32855,43819,30871,33229,46917,37684,27330,42617,52011,49936,40769,41295,28451,16715,18216,27690,32599,34814,27416,25701,25057,40571],"f":[36999,36630,26233,27754,24282,26758,38272,36142,25494,31635,31496,31455,33681,33369,23596,25128,22361,25248,39183,36043,24945,31293,31458,31365,33650,32556,22870,24345,21085,24072,35957,33716,22901,28908,28841,28730,31075,30804,21364,22733,19565,22976,34765,32879,22640,29178,29015,29089],"a":[42626,34664,29182,29424,17363,33574,30681,42224,27631,37077]},{"n":"阿里山國家森林遊樂區","c":"嘉義縣","h":[134498,158728,371003,254887,183801,87996,180708,44373,111837,173934,190714,188021,150852,186552,298672,230723,140853,138049,146244,145546,134402,143538,172775,175360,170203,226561,388798,290910,202715,205603,212549,199884,176049,225527,232939,229741,227846,255544,301224,262628,215738,195536,219012,183322,166287,231109,237990,217153,204430,238182,329911,275802,200691,157891,184632,153468,82862,123131,137732,157055,149995,158169,239610,188309,117732,73928,126349,148866,99700,141936,140424,145930,104508,126051,221494,178774,102682,87411,105558,103696,75589,108470,103911,126392,99008,135638,215829,164040,84378,100453,122941,87437,66669,91963,94387,90533,76019,88589,122398,36342,28431,63872,107941,119242,78908,105039,82706,87493,52727,85471,141627,76268,21973,888,6197,23208,36487,55675,3824,5128,63472,71524,102551,77248,31503,47932,85717,87576,56963,70105,65726,81190,80885,84590,139777,112631,60761,72515,84121,54407,42676,71220,84691,97637,65083,83494,138181,71228,50443,64003,68691,53772,60633,69475,74978,99385],"f":[81360,95563,145571,96822,58226,60321,77490,71589,55585,75250,72390,88490,77496,96344,159278,101722,60489,63521,81601,75224,60897,84025,82450,97268,86813,104280,163059,109103,66872,69377,88871,82283,66380,87536,84344,101496,90413,108985,166312,113541,70924,71584,86771,77916,65953,89511,87749,106034],"a":[72403,58928,140074,97569,76199,75787,56166,45994,55973,97966]},{"n":"杉林溪森林生態渡假園區","c":"南投縣","h":[28543,23710,55525,83357,31624,24040,73219,25183,28881,36295,29356,33687,23075,57036,82845,55842,26713,32979,44695,41088,24845,32194,35707,31792,17240,33732,58988,67300,35039,44211,65491,64489,46027,50591,64022,26329,22492,41474,60781,82209,42915,55838,69883,50327,36750,48996,69172,41338,23349,43890,42494,76946,47297,55426,80957,64588,33203,50404,45757,41107,39114,37499,51899,68697,47352,33409,88099,72729,39954,47400,60435,54131,17071,30633,52600,81968,55539,62459,72548,50517,39135,40824,61959,40577,26065,47584,57326,69108,34640,68515,77102,36579,48196,58243,83854,40672,29043,36584,34666,23992,25611,87004,116530,86922,53618,67239,99397,53635,26345,39979,72062,83099,29550,0,9423,20257,30162,49552,128637,74332,29538,59924,68650,55728,15137,51795,85181,77064,53773,70076,106326,66422,43518,64570,80830,80989,55033,79843,84572,51180,42828,59630,115130,73077,27246,64878,77420,52325,47771,77978,69342,0,0,45677,91397,70226],"f":[40736,61996,81695,65087,40897,61464,80554,55414,35185,55344,83424,59006,36617,58002,81045,65977,42173,61536,79942,55629,36020,57279,84880,59658,38963,59823,81327,66516,42396,63234,81799,57566,37622,56337,83196,57237,36915,58309,79720,66937,43670,64224,80769,54943,36773,56323,81901,55842],"a":[41422,54446,96259,64063,59536,84116,56184,48208,45905,66925]},{"n":"塔塔加遊憩區","c":"南投縣","h":[83806,59526,63451,71541,64384,19312,34755,17392,25217,39252,53688,50449,58010,102555,63474,65522,55806,47415,39634,41606,51046,56146,58063,50601,23433,45814,61971,56986,32070,37898,46162,55488,42999,61292,52062,46600,43433,61152,54853,57846,38945,49843,53847,49312,54671,58502,60641,48285,51240,61405,48557,56881,58233,65750,76204,72615,36008,56123,59461,85401,70775,58918,45162,54127,54432,27781,62427,58894,38800,59142,64086,80962,64502,33911,51136,56037,50017,40728,44841,42422,43306,42754,32886,39888,27352,34907,35222,35030,20767,34606,35373,22122,51528,70039,61916,48972,51931,46890,48327,47220,50851,78256,96966,68315,58332,79345,63976,60554,57816,68858,64606,64482,51361,14145,17509,28293,47107,66647,59182,63887,53805,53650,50503,54448,28376,51825,74884,66486,43477,66930,66468,58534,59370,51336,55614,59633,48063,55010,57581,34340,36349,53123,74990,69964,52580,54858,48755,31761,35999,45183,51639,36391,43547,47729,45261,52550],"f":[52296,53029,53451,53191,52631,52638,52509,51936,51461,51970,52254,52230,52126,52231,52561,52529,52265,52478,52686,52370,51993,52052,52198,52207,51933,51974,52127,51799,51348,51114,50810,50089,49505,49392,49284,49008,48855,49269,49494,49419,49490,50163,50666,50623,50296,50469,50472,50388],"a":[37555,31519,38710,51707,52973,38376,21752,22169,35461,57048]}];
+const $=i=>document.getElementById(i),svg=$('ch'),B=[0,5,9.5,14,19,23,32,36],END=36;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ez=x=>{x=cl(x);return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k,nf=x=>Math.round(x).toLocaleString('en-US'),wan=x=>(x/1e4).toFixed(x<1e5?1:0)+' 萬';
+let S=D[0],t=0,on=false,last=0;
+const S1=()=>{const e=S.a.map((a,i)=>Math.abs(a-S.f[i])),n=S.a.map((a,i)=>Math.abs(a-S.h[144+i])),s=v=>v.reduce((p,c)=>p+c,0);return{e,n,A:s(S.a),E:s(e),N:s(n)}};
+const TXT=()=>{const r=S1();return[
+['讀入 13 年的歷史',`${S.c}${S.n}，2012 到 2024 年，共 156 個月`,'輸入：Y₁, Y₂, …, Y₁₅₆（每月實際人次）'],
+['把時間切成一段一段','每 32 個月一段，約 2 年 8 個月，像把長文章分成段落','156 個月 ÷ 32 ≈ 5 段'],
+['回頭找規律','最近這段會參考過去各段：哪些月份是旺季、低谷後怎麼回升','只看過去，不偷看未來'],
+['一次推估 48 個月','整段未來同時算出，不是算完一個月再算下一個月','輸出：Ŷ₁₅₇, …, Ŷ₂₀₄（2025 到 2028 年）'],
+['找一個對手','最簡單的方法是照抄去年同月。AI 必須和它比，才知道有沒有價值','對手的推估 = 前一年同月的實際人次'],
+['拿 2025 年實際人次對答案','橘線是 AI，虛線是照抄去年，白點是實際值，直線是 AI 差多少',''],
+[r.E<r.N?'這個據點，AI 比較準':'這個據點，照抄去年比較準',`240 個據點整體：AI 誤差 24.6%，照抄去年 28.3%`,`${S.n}：AI 誤差 <b>${(100*r.E/r.A).toFixed(1)}%</b>，照抄去年 <b>${(100*r.N/r.A).toFixed(1)}%</b>`]]};
+function draw(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const film=document.body.classList.contains('film'),fs=film?18:14,L=film?90:W<520?52:72,R=film?56:W<520?14:28,T=fs*2.2,Bm=fs*2.4,k=B.findIndex((b,i)=>t>=b&&(t<B[i+1]||i==6)),x=TXT()[k];
+ const z1=ez((t-B[3])/1.4),z2=ez((t-B[5]+.2)/1.6),x0=mix(0,138,z2),x1=mix(mix(156,204,z1),168,z2);
+ const top=Math.max(...S.h,...S.f)*1.08,top2=Math.max(...S.h.slice(138),...S.f.slice(0,12),...S.a)*1.15,ym=mix(top,top2,z2);
+ const X=i=>L+(i-x0+.5)/(x1-x0)*(W-L-R),Y=v=>H-Bm-v/ym*(H-Bm-T);
+ const path=(v,o)=>v.map((y,i)=>(i?'L':'M')+X(i+o).toFixed(1)+' '+Y(y).toFixed(1)).join('');
+ const nH=Math.round(156*ez(t/4.2));let g=`<defs><clipPath id="c"><rect x="${L}" y="0" width="${W-L-R}" height="${H-Bm}"/></clipPath><linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5fa58f"/><stop offset="1" stop-color="#1b5a4d"/></linearGradient></defs>`;
+ const step=[1e3,2e3,5e3,1e4,2e4,5e4,1e5,2e5].find(s=>ym/s<=4.5)||5e5;for(let v=0;v<=ym;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#24574d"/><text x="${L-8}" y="${Y(v)+fs*.35}" text-anchor="end" font-size="${fs}" fill="#b6d2c9">${v?wan(v):0}</text>`;
+ const mo=z2>.9;for(let y=0;y<17;y++){const i=y*12;if(mo){for(const m of[0,6]){const q=i+m;if(q>=x0-.5&&q<x1)g+=`<text x="${X(q)}" y="${H-Bm+fs*1.5}" text-anchor="middle" font-size="${fs}" fill="#cfe5dd">${m?'7 月':(2012+y)+'/1'}</text>`}}else if((W>700||y%4==0)&&(y%2==0)&&i+.5>=x0&&i<x1-3)g+=`<text x="${X(i)}" y="${H-Bm+fs*1.5}" text-anchor="middle" font-size="${fs}" fill="#cfe5dd">${2012+y}</text>`}
+ g+='<g clip-path="url(#c)">';
+ if(nH>1){const h=S.h.slice(0,nH);g+=`<path d="${path(h,0)}L${X(nH-1)} ${Y(0)}L${X(0)} ${Y(0)}Z" fill="url(#m)" opacity="${mix(1,.45,z2)}"/><path d="${path(h,0)}" fill="none" stroke="#d8efe6" stroke-width="${film?3:2}" stroke-linejoin="round"/>`}
+ const seg=[[0,28],[28,60],[60,92],[92,124],[124,156]],sa=ez((t-B[1])/.6)*(1-ez((t-B[3])/.8));
+ if(sa>0)seg.forEach(([a,b],i)=>{const o=ez((t-B[1]-i*.5)/.5)*sa,hot=k==2&&i==4;g+=`<rect x="${X(a-.5)+2}" y="${T*.7}" width="${X(b-.5)-X(a-.5)-4}" height="${H-Bm-T*.7}" rx="6" fill="${hot?'#ff8a47':'#fff'}" fill-opacity="${o*(hot?.2:.07)}" stroke="${hot?'#ff8a47':'#d8efe6'}" stroke-opacity="${o}" stroke-width="1.5"/><text x="${X((a+b-1)/2)}" y="${T*.7+fs*1.4}" text-anchor="middle" font-size="${fs}" fill="#fff" opacity="${o}">第 ${i+1} 段</text>`});
+ if(k==2)for(let i=3;i>=0;i--){const o=ez((t-B[2]-(3-i)*.7)/.7),a=X(140),b=X((seg[i][0]+seg[i][1])/2),y=T*.7+fs*2.2,hh=y+(3-i)*22+34;g+=`<path d="M${a} ${y}Q${(a+b)/2} ${hh*1.5} ${b} ${y}" fill="none" stroke="#ff8a47" stroke-width="${film?4:2.5}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-o}"/><circle cx="${b}" cy="${y}" r="${o>.95?5:0}" fill="#ff8a47"/>`}
+ if(t>=B[3]){const o=ez((t-B[3]-1.2)/1.6),n=z2>0?12:48,f=S.f;g+=`<g opacity="${o}"><path d="${path([S.h[155],...f],155)}L${X(203)} ${Y(0)}L${X(155)} ${Y(0)}Z" fill="#ff8a47" opacity="${mix(.22,.08,z2)}"/><path d="${path([S.h[155],...f],155)}" fill="none" stroke="#ff8a47" stroke-width="${film?5:3}" stroke-linejoin="round"/></g>`}
+ if(t>=B[4]){const o=ez((t-B[4])/1),r=[0,1,2,3].flatMap(()=>S.h.slice(144));g+=`<path d="${path([S.h[155],...r],155)}" fill="none" stroke="#fff" stroke-width="${film?3:2}" stroke-dasharray="6 6" opacity="${o*.85}"/>`}
+ let fx=x[2];
+ if(t>=B[5]){const q=cl((t-B[5]-1.8)/6.2)*10,n=Math.min(10,Math.floor(q+.001));let sA=0,sE=0;for(let i=0;i<n;i++){const a=S.a[i];sA+=a;sE+=Math.abs(a-S.f[i]);g+=`<line x1="${X(156+i)}" x2="${X(156+i)}" y1="${Y(a)}" y2="${Y(S.f[i])}" stroke="#ff8a47" stroke-width="${film?9:6}" stroke-opacity=".55"/><circle cx="${X(156+i)}" cy="${Y(a)}" r="${film?9:6}" fill="#fff" stroke="#0a2d28" stroke-width="2"/>`}
+  if(k==5)fx=n?`誤差 WAPE = 差距總和 ÷ 實際總和 = ${nf(sE)} ÷ ${nf(sA)} = <b>${(100*sE/sA).toFixed(1)}%</b>`:'誤差 WAPE = Σ|實際 − 推估| ÷ Σ 實際'}
+ g+='</g>';
+ const lab=(q,s,c,o)=>`<text x="${q}" y="${fs*1.2}" font-size="${fs}" font-weight="700" fill="${c}" opacity="${o}">${s}</text>`;
+ if(t>=B[3]+1.5&&z2<.1)g+=`<text x="${X(180)}" y="${fs*1.2}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#ffb27f">AI 推估</text>`+(t>=B[4]+.5?`<text x="${W-R}" y="${H-Bm-fs*.6}" text-anchor="end" font-size="${fs}" font-weight="700" fill="#fff">虛線：照抄去年</text>`:'');
+ if(z2>.9)g+=lab(X(156),'2025 年','#ffb27f',1);
+ svg.innerHTML=g;$('cap').children[0].textContent=x[0];$('cap').children[1].textContent=x[1];if($('fx').innerHTML!==fx)$('fx').innerHTML=fx;
+ [...$('st').children].forEach((b,i)=>i==k?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));$('play').textContent=on?'暫停':t>=END?'重播':'播放';
+}
+const tick=n=>{if(!on)return;t=Math.min(END,t+cl((n-last)/1000,0,.1));last=n;if(t>=END)on=false;draw();if(on)requestAnimationFrame(tick)};
+const play=()=>{if(t>=END)t=0;on=true;last=performance.now();requestAnimationFrame(tick)};
+$('st').innerHTML=['讀入歷史','切段','找規律','推估','對手','對答案','結果'].map((n,i)=>`<button id="s${i}" aria-label="步驟 ${i+1}：${n}" title="${n}">${i+1}</button>`).join('');
+$('st').onclick=e=>{const b=e.target.closest('button');if(!b)return;on=false;const i=+b.id.slice(1);t=i==6?END:B[i+1]-.05;draw()};
+$('site').innerHTML=D.map((d,i)=>`<option value="${i}">${d.n}</option>`).join('');$('site').onchange=e=>{S=D[+e.target.value];t=0;play()};
+$('play').onclick=()=>{on?(on=false,draw()):play()};
+$('bars').innerHTML=[['TimesFM 3',24.6,1],['四種方法平均',27.2],['照抄去年同月',28.3],['指數平滑 ETS',32.4],['前三年同月平均',34.7],['Theta',35.4]].map(([n,v,m])=>`<div class="${m?'me':''}"><span>${n}</span><i style="width:${v/36*100}%"></i><b>${v}%</b></div>`).join('');
+window.seekFilm=v=>{on=false;t=v;draw()};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)t=END;else play();draw();
+}
+</script></body></html>
